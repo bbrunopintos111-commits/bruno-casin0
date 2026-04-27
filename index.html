@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Bruno Casino</title>
+<style>
+body {
+    background: black;
+    color: gold;
+    text-align: center;
+    font-family: Arial;
+}
+button {
+    padding: 15px;
+    font-size: 20px;
+    margin: 10px;
+    background: gold;
+    border: none;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎰 Bruno Casino 🎰</h1>
+<p>Saldo: <span id="saldo">1000</span></p>
+
+<button onclick="jugar()">🎲 Apostar</button>
+
+<p id="resultado"></p>
+
+<script>
+let saldo = 1000;
+
+function jugar() {
+    let apuesta = 100;
+    let random = Math.random();
+
+    if (random > 0.5) {
+        saldo += apuesta;
+        document.getElementById("resultado").innerText = "GANASTE!";
+    } else {
+        saldo -= apuesta;
+        document.getElementById("resultado").innerText = "PERDISTE!";
+    }
+
+    document.getElementById("saldo").innerText = saldo;
+}
+</script>
+
+</body>
+</html>
